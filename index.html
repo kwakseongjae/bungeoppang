@@ -20,7 +20,7 @@ button:disabled{opacity:.4}
 <canvas id="c"></canvas>
 <button id="mute" type="button"></button>
 <div id="ov"><div class="sp"></div>
-<div id="intro"><h1>붕어빵 뒤집기</h1><p>노릇해진 순간, 틀을 톡!<br>30초 동안 몇 마리 구울까요?</p>
+<div id="intro"><h1>겨울밤 붕어빵</h1><p>노릇해진 순간, 틀을 톡!<br>20초 동안 몇 마리 구울까요?</p>
 <div class="row"><div><img id="i0" alt="반죽">이르면 주르륵</div><div><img id="i1" alt="잘 구워짐"><b style="color:#ffc55c">지금!</b></div><div><img id="i2" alt="탐">늦으면 새까맣게</div></div>
 <p>세 번 이어서 성공하면 팥이 튀어요.<br>탄 것은 한 번 더 눌러 치워요.</p></div>
 <div id="result" hidden><p id="rt">구운 붕어빵</p><div id="big">0</div><p id="sub"></p></div>
@@ -30,9 +30,9 @@ const SRC={raw:"data:image/webp;base64,UklGRtxLAABXRUJQVlA4WAoAAAAQAAAAywEAFwEAQ
 const img={};for(const k in SRC){img[k]=new Image();img[k].src=SRC[k];}
 ['raw','done','burnt'].forEach((k,i)=>document.getElementById('i'+i).src=SRC[k]);
 const cv=document.getElementById('c'),g=cv.getContext('2d'),ov=document.getElementById('ov'),go=document.getElementById('go');
-const GAME=30, WINDOW=0.7, BURN=1.1;
+const GAME=20, WINDOW=0.7, BURN=1.1;
 let W,H,cells=[],parts=[],playing=false,left=GAME,count=0,combo=0,flash=null,last=0,shadow,pat;
-function store(v){try{if(v===undefined)return +localStorage.getItem('bbang-best')||0;localStorage.setItem('bbang-best',v)}catch(e){return 0}}
+function store(v){try{if(v===undefined)return +localStorage.getItem('bbang-best-20')||0;localStorage.setItem('bbang-best-20',v)}catch(e){return 0}}
 // 소리: 음원 파일 없이 Web Audio로 만든다
 let ac,master,sizzle,noiseBuf,muted=false;
 try{muted=localStorage.getItem('bbang-mute')==='1'}catch(e){}
